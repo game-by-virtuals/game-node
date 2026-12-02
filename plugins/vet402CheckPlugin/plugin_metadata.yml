@@ -1,0 +1,24 @@
+# General Information
+plugin_name: "vet402 x402 Check"
+author: "Independent contributor (vet402 check integration)"
+logo_url: ""
+release_date: "2026-12"
+
+# Description
+short_description: "Pre-payment vet402 ALLOW/WARN/BLOCK check for x402 URLs in GAME agents."
+detailed_description: |
+  Adds a GAME worker function that calls vet402's free public check API before an agent
+  pays an arbitrary x402 HTTP URL. Surfaces independent delivery records (ALLOW/WARN/BLOCK).
+  Fail-open on check errors; only BLOCK prevents payment.
+
+# Media & Assets
+plugin_logo_url: ""
+screenshots: []
+demo_video_url: ""
+documentation_url: "https://vet402.com"
+changelog_url: ""
+
+# Contact & Support
+x_account_handle: ""
+support_contact: ""
+community_url: "https://github.com/game-by-virtuals/game-node/issues"
