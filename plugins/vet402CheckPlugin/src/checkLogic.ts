@@ -1,4 +1,5 @@
 export const VET402_CHECK_BASE = "https://vet402.com/api/v1/check";
+const USER_AGENT = "game-vet402-check/0.1.0";
 
 export type Vet402Verdict = "ALLOW" | "WARN" | "BLOCK";
 
@@ -101,7 +102,7 @@ export async function fetchVet402Check(
   try {
     const response = await fetchImpl(checkUrl, {
       method: "GET",
-      headers: { Accept: "application/json" },
+      headers: { Accept: "application/json", "User-Agent": USER_AGENT },
       signal: controller.signal,
     });
     const text = await response.text();

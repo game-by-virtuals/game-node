@@ -48,3 +48,13 @@ test("fetchVet402Check: mocked ALLOW", async () => {
   assert.equal(r.ok, true);
   assert.equal(r.body.recommendation, "ALLOW");
 });
+
+test("fetchVet402Check: names itself in User-Agent", async () => {
+  let headers;
+  const fetchImpl = async (_url, init) => {
+    headers = init.headers;
+    return { ok: true, status: 200, text: async () => "{}" };
+  };
+  await fetchVet402Check("https://a.test", { fetchImpl });
+  assert.match(headers["User-Agent"], /^game-vet402-check\/\d+\.\d+\.\d+$/);
+});
